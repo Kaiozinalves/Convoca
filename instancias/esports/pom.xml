@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Instância 2: Noite de e-sports (campeonato online semanal entre amigos, com inscrição e prêmio).
-  Esqueleto: depende do framework e vai implementar os hot spots + controllers próprios.
-  Quando a classe Application (@SpringBootApplication) existir, descomente o
-  spring-boot-maven-plugin abaixo para gerar o jar executável.
+  Contém o domínio específico e os hot spots iniciais sobre o núcleo Convoca.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -35,9 +33,13 @@
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
 	</dependencies>
 
-	<!--
 	<build>
 		<plugins>
 			<plugin>
@@ -46,6 +48,5 @@
 			</plugin>
 		</plugins>
 	</build>
-	-->
 
 </project>
