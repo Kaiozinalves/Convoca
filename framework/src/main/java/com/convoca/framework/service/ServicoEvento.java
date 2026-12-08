@@ -302,12 +302,12 @@ public class ServicoEvento {
     }
 
     /**
-     * Finaliza o evento. Se a {@link PoliticaReconhecimento} exige votação, abre a janela com as
-     * categorias escolhidas pela instância (todas do catálogo da política) e o prazo dado; a apuração
-     * fica para quando a janela fechar. Sem votação, apura na hora.
+     * Finaliza o evento. Se a política exige votação e/ou avaliação, mantém aberta a janela pelo
+     * prazo informado e apura ao ser chamada depois do encerramento. Categorias só são gravadas
+     * quando houver votação. Se nenhuma interação for necessária, apura imediatamente.
      */
     @Transactional
-    public Evento finalizar(Long eventoId, Long usuarioId, Set<Categoria> categoriasVotacao, int prazoVotacaoHoras) {
+    public Evento finalizar(Long eventoId, Long usuarioId, Set<Categoria> categoriasVotacao, int prazoJanelaHoras) {
         Evento evento = buscarEvento(eventoId);
         servicoGrupo.exigirAdmin(usuarioId, evento.getGrupo());
 
@@ -318,20 +318,26 @@ public class ServicoEvento {
             throw new OperacaoInvalidaException("Inicie o evento antes de finalizá-lo.");
         }
         boolean exigeVotacao = politicaReconhecimento.exigeVotacao();
+        boolean exigeAvaliacao = politicaReconhecimento.exigeAvaliacao();
         if (exigeVotacao && !politicaReconhecimento.categorias().containsAll(categoriasVotacao)) {
             throw new RequisicaoInvalidaException("Há categorias de votação que a política de reconhecimento não conhece.");
+        }
+        if ((exigeVotacao || exigeAvaliacao) && prazoJanelaHoras <= 0) {
+            throw new RequisicaoInvalidaException("O prazo de votação ou avaliação deve ser maior que zero.");
         }
 
         LocalDateTime agora = LocalDateTime.now();
         evento.setStatus(StatusEvento.FINALIZADO);
         evento.setFinalizadoEm(agora);
+        if (exigeVotacao || exigeAvaliacao) {
+            evento.setVotacaoAte(agora.plusHours(prazoJanelaHoras));
+        }
         if (exigeVotacao) {
-            evento.setVotacaoAte(agora.plusHours(prazoVotacaoHoras));
             evento.setCategoriasVotacao(new HashSet<>(categoriasVotacao));
         }
         Evento salvo = eventoRepository.save(evento);
 
-        if (!exigeVotacao) {
+        if (!exigeVotacao && !exigeAvaliacao) {
             apurar(salvo);
         }
         return salvo;
@@ -349,7 +355,7 @@ public class ServicoEvento {
             throw new OperacaoInvalidaException("Só é possível apurar um evento finalizado.");
         }
         if (atual.votacaoAberta()) {
-            throw new OperacaoInvalidaException("A votação deste evento ainda está aberta.");
+            throw new OperacaoInvalidaException("A janela de votação ou avaliação deste evento ainda está aberta.");
         }
 
         reconhecimentoRepository.deleteAll(reconhecimentoRepository.findByEventoId(atual.getId()));

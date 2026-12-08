@@ -9,6 +9,8 @@ public record PagamentoResponseDTO(
         Long id,
         Long eventoId,
         Long usuarioId,
+        String nomeUsuario,
+        String apelidoUsuario,
         BigDecimal valor,
         StatusPagamento status,
         LocalDateTime criadoEm,

@@ -40,6 +40,11 @@ public class MvpPorMediaDeNotas implements PoliticaReconhecimento {
     }
 
     @Override
+    public boolean exigeAvaliacao() {
+        return true;
+    }
+
+    @Override
     public List<Reconhecimento> apurar(Evento evento) {
         List<Avaliacao> avaliacoes = avaliacaoRepository.findByEventoId(evento.getId());
         Map<Long, SomaNotas> notasPorUsuario = new HashMap<>();

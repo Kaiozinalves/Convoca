@@ -32,4 +32,6 @@ build/
 ### VS Code ###
 .vscode/
 instancias/pelmanager/frontend/_to_delete/
+node_modules/
+instancias/esports/frontend/dist/
 .claude/settings.local.json

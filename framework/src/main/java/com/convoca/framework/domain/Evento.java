@@ -34,7 +34,7 @@ public class Evento {
     @Enumerated(EnumType.STRING)
     private StatusEvento status;
 
-    // Início/fim reais (manuais) do evento e prazo final da votação.
+    // Início/fim reais (manuais) do evento e prazo final da votação/avaliação.
     private LocalDateTime iniciadoEm;
     private LocalDateTime finalizadoEm;
     private LocalDateTime votacaoAte;

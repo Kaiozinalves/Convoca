@@ -1,10 +1,12 @@
 package com.esports.service;
 
 import com.convoca.framework.domain.Usuario;
+import com.convoca.framework.exception.AcessoNegadoException;
 import com.convoca.framework.exception.OperacaoInvalidaException;
 import com.convoca.framework.exception.RecursoNaoEncontradoException;
 import com.convoca.framework.repository.UsuarioRepository;
 import com.esports.dto.request.UsuarioCadastroRequestDTO;
+import com.esports.dto.request.LoginRequestDTO;
 import com.esports.dto.response.UsuarioResponseDTO;
 import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -42,6 +44,16 @@ public class UsuarioService {
     public UsuarioResponseDTO buscarPorId(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado."));
+        return paraResponse(usuario);
+    }
+
+    public UsuarioResponseDTO autenticar(LoginRequestDTO request) {
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new AcessoNegadoException("E-mail ou senha inválidos."));
+        if (!passwordEncoder.matches(request.senha(), usuario.getSenha())) {
+            throw new AcessoNegadoException("E-mail ou senha inválidos.");
+        }
         return paraResponse(usuario);
     }
 

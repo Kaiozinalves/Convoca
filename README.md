@@ -11,7 +11,7 @@ Projeto desenvolvido para a disciplina de Projeto Detalhado de Software (DIM0138
 | Instância | Pasta | Atividade | Situação |
 |---|---|---|---|
 | **PelManager** | [`instancias/pelmanager`](instancias/pelmanager/README.md) | Racha semanal de amigos: confirma presença, sorteia times, vota e divide o campo | Aplicação existente, sendo migrada para o framework |
-| **Noite de E-sports** | [`instancias/esports`](instancias/esports/README.md) | Campeonato online semanal entre amigos, com inscrição e prêmio | Domínio e hot spots iniciais implementados |
+| **Noite de E-sports** | [`instancias/esports`](instancias/esports/README.md) | Campeonato online semanal entre amigos, com inscrição e prêmio | Backend e frontend do MVP implementados |
 | **Grupo de Voluntariado** | `instancias/voluntariado` | Ação social mensal, com tarefas divididas entre os voluntários | Esqueleto |
 
 O PelManager original, de antes da criação do framework, está preservado em [Kaiozinalves/pelmanager](https://github.com/Kaiozinalves/pelmanager).
